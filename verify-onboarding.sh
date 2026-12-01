@@ -1,6 +1,7 @@
 #!/bin/bash
 # verify-onboarding.sh: CloudByte Section 3 self-check
-
+# Author:  Christian Hansen
+# Created: 01.12.2026
 # Adjust these two lines if your layout differs.
 # Vagrant default:
 SCRIPT=/vagrant/scripts/onboard-user.sh

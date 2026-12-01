@@ -1,0 +1,82 @@
+CloudByte differences log: local VM vs EC2 deployment
+Author: Christian Hansen
+Drafted: 01.12.2026
+
+1. DEFAULT USER
+Observation: The default login user on EC2 is ec2-user, with home directory
+/home/ec2-user. On the local VM, the equivalent was vagrant at /home/vagrant.
+
+Implication: Every absolute path referencing the default user now begins with
+/home/ec2-user/... instead of /home/vagrant/... Any script
+or cron entry that hard-coded the old user or mount path has to be re-pathed for
+the host it runs on. The onboarded users (alice, bob, and the rest) are
+unaffected, because onboard-user.sh creates them independently of whoever the
+default login user happens to be.
+
+2. HOME DIRECTORY
+
+Observation: User home folders follow the standard /home/<username> layout,
+while the default Root login directory changes from /home/vagrant to
+/home/ec2-user.
+
+Implication: Personal working directories for uploaded scripts and files sit
+under /home/ec2-user instead of /home/vagrant. Hard-coding paths tied to a
+personal home folder outside the planned server infrastructure (/shared,
+/logs/reports, etc.) is fragile; keeping operational files inside the standard
+system paths avoids host-specific breakage.
+
+3. NO SHARED MOUNT
+
+Observation: Running df -h on the local VM shows /vagrant mounted directly to
+the host machine, giving live file access between Windows and the VM. The EC2
+instance has no such shared host mount.
+
+Implication: Instead of editing files locally and reading them immediately via
+/vagrant, files must be transferred to EC2 explicitly using scp, 
+followed by verifying file permissions, ownership, and LF line endings
+before execution.
+
+4. TIME ZONE
+
+Observation: The EC2 server runs on UTC time by default, whereas the local VM
+followed local time (CET).
+
+Implication: Because the time zones differ by one hour, cron schedules execute
+relative to UTC unless converted. A backup scheduled at 0 2 * * * runs at
+02:00 UTC (03:00 CET), and a cleanup job at 0 3 * * 0 runs at 03:00 UTC
+(04:00 CET) on Sundays. Maintenance windows must be aligned with UTC when
+writing crontab entries.
+
+5. CRONIE DEFAULT STATE
+
+Observation: Both the local VM and EC2 instance run Amazon Linux (with minor
+version differences), and neither ships with cronie installed and enabled out
+of the box.
+
+Implication: Installing and enabling cronie (dnf install -y cronie &&
+systemctl enable --now crond) follows the exact same setup steps on both
+environments. No script changes were needed here, confirming that the local
+VM setup process carries over cleanly to EC2.
+
+6. ENVIRONMENT LIFECYCLE AND UPTIME
+
+Observation: The Vagrant VM functioned as a disposable local sandbox that could
+be destroyed and recreated at will, whereas the EC2 instance runs persistently
+as a live cloud server.
+
+Implication: Because the local VM was frequently powered down between work
+sessions, scheduled cron jobs rarely triggered naturally. On an always-on EC2
+instance, automated nightly backups and weekly cleanups execute reliably on
+schedule, making error traps, log rotation, and retention rules critical in
+production.
+
+7. MULTI-USER REMOTE ACCESS AND SECURITY
+
+Observation: Unlike the local VM—which was only reachable from the host machine—
+the EC2 instance is network-accessible to CloudByte staff over SSH using their
+individual user accounts.
+
+Implication: Multi-user isolation and least-privilege permissions can now protect
+real user activity rather than simulated tests. Strict directory modes (2770
+setgid on team folders), password policies, and controlled sudo access become essential 
+once multiple staff members log in concurrently.

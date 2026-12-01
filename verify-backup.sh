@@ -1,6 +1,7 @@
 #!/bin/bash
 # verify-backup.sh: CloudByte Section 4 self-check
-
+# Author:  Christian Hansen
+# Created: 01.12.2026
 # Adjust these two lines if your layout differs.
 # Vagrant default:
 BACKUP_SCRIPT=/vagrant/scripts/backup-shared.sh

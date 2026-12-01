@@ -1,5 +1,7 @@
 #!/bin/bash
 # verify-permissions.sh: CloudByte Section 2 self-check
+# Author:  Christian Hansen
+# Created: 01.12.2026
 
 PASS=0
 FAIL=0
