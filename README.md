@@ -134,8 +134,6 @@ Files added this section:
 
 ## Section 7: Log Analysis Tools
 
-## Section 7: Log Analysis Tools
-
 Built two log-analysis scripts on the EC2 server. `log-generator.sh` fabricates a
 synthetic application log at `/logs/cloudbyte-app.log` with weighted severity
 levels spread across the day. `analyse-logs.sh` summarises it into a timestamped
