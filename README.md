@@ -134,9 +134,15 @@ Files added this section:
 
 ## Section 7: Log Analysis Tools
 
+## Section 7: Log Analysis Tools
+
 Built two log-analysis scripts on the EC2 server. `log-generator.sh` fabricates a
 synthetic application log at `/logs/cloudbyte-app.log` with weighted severity
 levels spread across the day. `analyse-logs.sh` summarises it into a timestamped
 report under `/logs/reports/`: counts by severity, the busiest hour, and every
 CRITICAL entry, using a `sort | uniq -c | sort -rn` pipeline. Scheduled the
-analysis hourly via cron, and added `verify-logs.sh` to check the the scripts.
+analysis hourly via cron, and added `verify-logs.sh` to check the scripts.
+
+Added `--level <INFO|WARN|ERROR|CRITICAL>` (and `--help`) argument parsing to
+`analyse-logs.sh`. By default it reports across all entries, and when `--level`
+is passed it scopes the entire report to that severity level.
