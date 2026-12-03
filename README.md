@@ -144,3 +144,12 @@ analysis hourly via cron, and added `verify-logs.sh` to check the scripts.
 Added `--level <INFO|WARN|ERROR|CRITICAL>` (and `--help`) argument parsing to
 `analyse-logs.sh`. By default it reports across all entries, and when `--level`
 is passed it scopes the entire report to that severity level.
+
+## Section 8: System Health Dashboard
+
+Built system-health.sh on the EC2 server. It snapshots uptime/load, memory,
+disk, the top processes by CPU, the status of crond and sshd, and logged-in
+users into a printf-formatted, timestamped report under /logs/health-reports/.
+It raises basic alerts (disk over 80%, zombie processes, a monitored service
+down) and archives reports older than a week. Scheduled every 2 hours via cron,
+and added verify-health.sh to check the script and cron.
