@@ -148,8 +148,16 @@ is passed it scopes the entire report to that severity level.
 ## Section 8: System Health Dashboard
 
 Built system-health.sh on the EC2 server. It snapshots uptime/load, memory,
-disk, the top processes by CPU, the status of crond and sshd, and logged-in
-users into a printf-formatted, timestamped report under /logs/health-reports/.
-It raises basic alerts (disk over 80%, zombie processes, a monitored service
-down) and archives reports older than a week. Scheduled every 2 hours via cron,
-and added verify-health.sh to check the script and cron.
+disk, the top processes by CPU, the status of crond and sshd (plus extra
+services via --service), and logged-in users into a printf-formatted,
+timestamped report under /logs/health-reports/. It raises basic alerts (disk
+over 80% by default or a custom --threshold value, zombie processes, a
+monitored service down), supports --help / -h before the root guard, and
+archives reports older than a week. Scheduled every 2 hours via cron, and added
+verify-health.sh to check the script and cron.
+
+### CLI Options
+
+* `--threshold x` — Override the default `80%` root disk usage alert threshold for that run.
+* `--service NAME` — Append an extra service name to check and monitor alongside `crond` and `sshd`.
+* `--help` / `-h` — Print usage information and exit before the root check without generating a report.

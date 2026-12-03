@@ -6,8 +6,16 @@
 #          and logged-in users; format with printf; write to /logs/health-reports/
 #          and print it. (Alerts and archiving added in later steps.)
 # Usage: sudo bash system-health.sh
+# Usage: sudo bash system-health.sh --threshold  # allows for custome thresholds
+# Usage: sudo bash system-health.sh --service   # allows for custom service checks
 
 set -eo pipefail
+
+# --- Help message -----------------------------------------------------------
+if [[ "$1" == "-h" || "$1" == "--help" ]]; then
+	grep '^# Usage:' "$0" | sed 's/^# //'
+	exit 0
+fi
 
 # --- Sudo guard -----------------------------------------------------------
 if [ "$EUID" -ne 0 ]; then
@@ -23,6 +31,28 @@ mkdir -p "$ARCHIVE_DIR"
 REPORT="$REPORT_DIR/health-$(date +%F-%H%M%S).txt"
 SERVICES="crond sshd"
 DISK_THRESHOLD=80
+THRESHOLD=false
+SERVICE=false
+
+# --- Argument Parsing -------------------------------------------------------
+while [ $# -gt 0 ]; do
+	case "$1" in
+		--threshold)
+			THRESHOLD=true
+			DISK_THRESHOLD="$2"
+			shift 2
+			;;
+		--service)
+			SERVICE=true
+			SERVICES="$SERVICES $2"
+			shift 2
+			;;
+		*)
+			echo "Error: unknown argument '$1'." >&2
+			exit 1
+			;;
+	esac
+done
 
 # --- Generate Report ------------------------------------------------------
 {	
@@ -74,8 +104,8 @@ DISK_THRESHOLD=80
 		alerts=$((alerts + 1))
 	fi
 
-	if [ $zombie -gt 0 ]; then
-		printf '%s\n' "ALERT: Found $zombies zombie processes"
+	if [ "$zombie" -gt 0 ]; then
+		printf '%s\n' "ALERT: Found $zombie zombie processes"
 		alerts=$((alerts + 1))
 	fi
 	
