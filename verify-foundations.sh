@@ -1,9 +1,11 @@
 #!/bin/bash
-# verify-foundations.sh: CloudByte Server Foundations self-check
+# verify-foundations.sh: CloudByte Section 1 self-check
 # Author:  Christian Hansen
 # Created: 01.12.2026
-# Resolve the script's own directory so repo-relative checks (like the
-# setup log on the host) work no matter where the script is invoked from.
+# Purpose: Verify groups, user group memberships, /shared and /logs/reports
+#          directory ownership and modes, and docs/server-setup-log.txt.
+# Usage:   bash /vagrant/verify-foundations.sh (or bash verify-foundations.sh)
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 PASS=0

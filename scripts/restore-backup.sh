@@ -1,10 +1,10 @@
 #!/bin/bash
 # restore-backup.sh: CloudByte interactive restore tool.
-#
-# Lists every backup tarball in /shared/backups, asks you to pick one
-# extracts it to a directory of your choice (running as root). Refuses
-# to extract over /shared (live data).
-#
+# Author: Christian Hansen
+# Created: 27.11.2026
+# Purpose:  Lists every backup tarball in /shared/backups, asks you to pick one
+#           extracts it to a directory of your choice (running as root). Refuses
+#           to extract over /shared (live data).
 # Usage: sudo bash restore-backup.sh
 
 set -eo pipefail

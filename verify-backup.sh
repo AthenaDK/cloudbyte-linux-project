@@ -2,13 +2,13 @@
 # verify-backup.sh: CloudByte Section 4 self-check
 # Author:  Christian Hansen
 # Created: 01.12.2026
-# Adjust these two lines if your layout differs.
-# Vagrant default:
+# Purpose: Verify /shared/backups permissions, backup-shared.sh and
+#          cleanup-backups.sh behaviour, latest archive contents, cron
+#          entries, and crond status.
+# Usage:   bash /vagrant/verify-backup.sh
+
 BACKUP_SCRIPT=/vagrant/scripts/backup-shared.sh
 CLEANUP_SCRIPT=/vagrant/scripts/cleanup-backups.sh
-# Lima users: comment the two lines above and uncomment these.
-# BACKUP_SCRIPT=/host/scripts/backup-shared.sh
-# CLEANUP_SCRIPT=/host/scripts/cleanup-backups.sh
 
 PASS=0
 FAIL=0

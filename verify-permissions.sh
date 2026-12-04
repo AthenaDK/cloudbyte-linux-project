@@ -2,6 +2,10 @@
 # verify-permissions.sh: CloudByte Section 2 self-check
 # Author:  Christian Hansen
 # Created: 01.12.2026
+# Purpose: Verify team folder setgid (2770) modes, file group ownership,
+#          setgid inheritance, /shared/dropbox permissions and sticky bit,
+#          and expected /shared file extensions and content.
+# Usage:   bash /vagrant/verify-permissions.sh
 
 PASS=0
 FAIL=0

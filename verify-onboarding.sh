@@ -2,13 +2,13 @@
 # verify-onboarding.sh: CloudByte Section 3 self-check
 # Author:  Christian Hansen
 # Created: 01.12.2026
-# Adjust these two lines if your layout differs.
-# Vagrant default:
+# Purpose: Verify onboard-user.sh structure, CSV input, non-root rejection,
+#          --help and --dry-run behaviour, user creation, and idempotency.
+# Usage:   bash /vagrant/verify-onboarding.sh
+
+
 SCRIPT=/vagrant/scripts/onboard-user.sh
 CSV=/vagrant/data/new-hires.csv
-# Lima users: comment the two lines above and uncomment these.
-# SCRIPT=/host/scripts/onboard-user.sh
-# CSV=/host/data/new-hires.csv
 
 PASS=0
 FAIL=0

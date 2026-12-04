@@ -1,10 +1,50 @@
-# CloudByte Solutions: Linux SysAdmin Project
+# CloudByte Solutions, Linux Server Project
 
-A Linux system administration project, built first on a local VM
-and later deployed to AWS EC2. The scenario is CloudByte Solutions, a
-fictional 12-person startup that needs a properly configured multi-user
-Linux server: user accounts, group-based file access, automated backups,
-log analysis, and system health reporting.
+A multi-user Linux server for CloudByte Solutions, a fictional 12-person startup,
+built first on a local VM and deployed to an AWS EC2 Amazon Linux 2023 instance.
+It covers user and group administration, permission-controlled shared storage,
+automated backups and restores, log generation and analysis, cron scheduling, and
+system-health reporting with threshold and service alerts.
+
+## Skills demonstrated
+
+- User and group administration; permission models and least-privilege design
+- Bash automation: onboarding, backups and restores, log analysis, health reporting
+- Scheduling with cron; reading and parsing log files
+- Deploying and operating a remote server over SSH on AWS EC2
+
+## Repository layout
+
+```text
+linux-project/
+├── README.md
+├── Vagrantfile
+├── data/
+│   ├── cloudbyte-users.csv          # company staff and role roster
+│   └── new-hires.csv                # sample onboarding input for repeat/idempotent runs
+├── docs/
+│   ├── aliases/
+│   │   └── zz-cloudbyte-aliases.sh  # shell aliases for CloudByte workflows
+│   ├── differences-log.txt          # local-VM-to-EC2 adaptation notes
+│   ├── permissions-test-report.md   # recorded permission test results
+│   ├── server-handbook.md           # server reference notes
+│   └── server-setup-log.txt         # initial server setup log
+├── scripts/
+│   ├── analyse-logs.sh              # severity counts, busiest hour, CRITICALs, and --level filter
+│   ├── backup-shared.sh             # date-stamped /shared archives with partial-file trap
+│   ├── cleanup-backups.sh           # 7-day archive retention with --preview
+│   ├── deploy-to-ec2.sh             # syncs scripts, data, and verifier to EC2
+│   ├── log-generator.sh             # generates weighted synthetic app logs at /logs/cloudbyte-app.log
+│   ├── onboard-user.sh              # interactive, CSV, --dry-run, and --log user creation
+│   ├── restore-backup.sh            # interactive archive selector and safe restore target guard
+│   └── system-health.sh             # health snapshot, alerts, --threshold/--service/--help, archiving
+├── verify-backup.sh                 # checks backup directory, scripts, and cron jobs
+├── verify-ec2.sh                    # checks EC2 deployment state
+├── verify-foundations.sh            # checks groups, users, directories, and setup log
+├── verify-health.sh                 # checks health dashboard script and cron schedule
+├── verify-logs.sh                   # checks log generator and analyzer setup
+├── verify-onboarding.sh             # end-to-end checks for user onboarding script and CSVs
+└── verify-permissions.sh            # checks team folders, dropbox modes, and setgid propagation
 
 ## Section 1: Server Foundations
 Built the core of the server: four groups (engineering, marketing, operations, admins), twelve user accounts, and a directory tree under /shared with group-based access control.
