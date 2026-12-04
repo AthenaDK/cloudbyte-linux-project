@@ -47,7 +47,8 @@ linux-project/
 └── verify-permissions.sh            # checks team folders, dropbox modes, and setgid propagation
 
 ## Section 1: Server Foundations
-Built the core of the server: four groups (engineering, marketing, operations, admins), twelve user accounts, and a directory tree under /shared with group-based access control.
+Built the core of the server: four groups (engineering, marketing, operations, admins), twelve user accounts, 
+and a directory tree under /shared with group-based access control.
 
 ### Groups and users
 
@@ -120,7 +121,9 @@ A sample CSV ships at `data/new-hires.csv` for repeat runs and
 idempotency checks.
 
 ## Optional audit logging 
-(--log): Off by default. When passed (including with --csv), each newly created user appends a timestamped entry to /var/log/cloudbyte-onboarding.log. Skipped users, failed group lookups, and --dry-run runs do not write to the log.
+(--log): Off by default. When passed (including with --csv), 
+each newly created user appends a timestamped entry to /var/log/cloudbyte-onboarding.log. 
+Skipped users, failed group lookups, and --dry-run runs do not write to the log.
 
 ### Verification
 
@@ -139,7 +142,11 @@ script is interrupted mid-run. `scripts/cleanup-backups.sh` prunes archives
 older than seven days, with a `--preview` flag that lists what would go
 without deleting anything. Root cron drives both.
 
-Script added: scripts/restore-backup.sh provides an interactive restore workflow (run with sudo). It checks /shared/backups for existing archives, presents a numbered menu to choose one, and prompts for a target directory—defaulting to /tmp/restore-$(date +%F-%H%M%S) if left blank while blocking /shared and paths under it to protect live data. It asks for confirmation before extracting and uses a trap to clean up partial extractions if interrupted or failed.
+Script added: scripts/restore-backup.sh provides an interactive restore workflow (run with sudo). 
+It checks /shared/backups for existing archives, presents a numbered menu to choose one, 
+and prompts for a target directory—defaulting to /tmp/restore-$(date +%F-%H%M%S)
+if left blank while blocking /shared and paths under it to protect live data. 
+It asks for confirmation before extracting and uses a trap to clean up partial extractions if interrupted or failed.
 
 ### Schedule
 
